@@ -1,0 +1,252 @@
+/* ── Widget Container ──────────────────────────────────────── */
+#waicb-widget {
+    position: fixed;
+    bottom: 24px;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ── Trigger Button ────────────────────────────────────────── */
+#waicb-trigger {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: #fff;
+    padding: 0;
+}
+
+#waicb-trigger:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.waicb-trigger-close {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ── Chat Window ───────────────────────────────────────────── */
+#waicb-window {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 340px;
+    height: 480px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Position left override */
+#waicb-widget[style*="left:24px"] #waicb-window {
+    right: auto;
+    left: 0;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+#waicb-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.waicb-avatar {
+    font-size: 20px;
+    margin-right: 10px;
+    line-height: 1;
+}
+
+.waicb-bot-name {
+    font-weight: 600;
+    font-size: 15px;
+    flex: 1;
+}
+
+#waicb-close {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.85);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    border-radius: 4px;
+    transition: background 0.15s;
+}
+
+#waicb-close:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+/* ── Messages Area ─────────────────────────────────────────── */
+#waicb-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f8f9fa;
+    scroll-behavior: smooth;
+}
+
+#waicb-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+#waicb-messages::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+/* ── Messages ──────────────────────────────────────────────── */
+.waicb-msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 85%;
+    animation: waicb-fadeIn 0.2s ease;
+}
+
+@keyframes waicb-fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bot messages — left */
+.waicb-bot {
+    align-self: flex-start;
+}
+
+.waicb-msg-avatar {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.waicb-msg-text {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0 12px 12px 12px;
+    padding: 8px 12px;
+    color: #1f2937;
+    font-size: 13.5px;
+    line-height: 1.55;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+/* User messages — right */
+.waicb-user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.waicb-user span {
+    background: #2271b1;
+    color: #fff;
+    border-radius: 12px 12px 0 12px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+/* Typing indicator */
+.waicb-dots {
+    display: inline-flex;
+    gap: 4px;
+    padding: 2px 0;
+}
+
+.waicb-dots span {
+    width: 7px;
+    height: 7px;
+    background: #9ca3af;
+    border-radius: 50%;
+    animation: waicb-bounce 1.2s infinite;
+}
+
+.waicb-dots span:nth-child(2) { animation-delay: 0.2s; }
+.waicb-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes waicb-bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%           { transform: translateY(-6px); }
+}
+
+/* ── Input Area ────────────────────────────────────────────── */
+#waicb-input-area {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#waicb-input {
+    flex: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.15s;
+    color: #1f2937;
+    background: #f9fafb;
+}
+
+#waicb-input:focus {
+    border-color: #2271b1;
+    background: #fff;
+}
+
+#waicb-send {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+#waicb-send:hover:not(:disabled) {
+    opacity: 0.88;
+    transform: scale(1.05);
+}
+
+#waicb-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ── Mobile ────────────────────────────────────────────────── */
+@media ( max-width: 480px ) {
+    #waicb-window {
+        width: calc(100vw - 32px);
+        right: -16px;
+        bottom: 70px;
+    }
+}
